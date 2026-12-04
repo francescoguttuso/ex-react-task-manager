@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { GlobalContext } from "../context/GlobalContext";
+import TaskRow from "../components/TaskRow";
 
 function TaskList() {
   const { tasks } = useContext(GlobalContext);
@@ -15,11 +16,7 @@ function TaskList() {
 
       <tbody>
         {tasks.map((task) => (
-          <tr key={task.id}>
-            <td>{task.title}</td>
-            <td>{task.status}</td>
-            <td>{task.createdAt}</td>
-          </tr>
+          <TaskRow key={task.id} task={task} />
         ))}
       </tbody>
     </table>

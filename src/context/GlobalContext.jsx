@@ -1,6 +1,6 @@
 import { createContext, useState, useEffect } from "react";
 
-const GlobalContext = createContext();
+export const GlobalContext = createContext();
 
 function GlobalContextProvider({ children }) {
   const [tasks, setTasks] = useState([]);

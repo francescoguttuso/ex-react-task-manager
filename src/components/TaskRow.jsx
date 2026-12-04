@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 function TaskRow({ task }) {
   return (
     <tr>
@@ -18,4 +20,4 @@ function TaskRow({ task }) {
   );
 }
 
-export default TaskRow;
+export default memo(TaskRow);

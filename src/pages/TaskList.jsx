@@ -5,21 +5,24 @@ import TaskRow from "../components/TaskRow";
 function TaskList() {
   const { tasks } = useContext(GlobalContext);
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Stato</th>
-          <th>Data di Creazione</th>
-        </tr>
-      </thead>
+    <div>
+      <h1>Lista delle Task</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Stato</th>
+            <th>Data di Creazione</th>
+          </tr>
+        </thead>
 
-      <tbody>
-        {tasks.map((task) => (
-          <TaskRow key={task.id} task={task} />
-        ))}
-      </tbody>
-    </table>
+        <tbody>
+          {tasks.map((task) => (
+            <TaskRow key={task.id} task={task} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

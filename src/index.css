@@ -194,3 +194,69 @@ button:disabled {
   background-color: #d1e7dd;
   color: #0f5132;
 }
+
+/* TABELLA TASK */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* INTESTAZIONE */
+thead {
+  background-color: #f1f5f9;
+}
+
+th {
+  padding: 18px 22px;
+  text-align: left;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* RIGHE */
+td {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e8edf3;
+  color: #475569;
+  font-size: 15px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+  transition: background-color 0.2s ease;
+}
+
+/* STATO TASK */
+.todo,
+.doing,
+.done {
+  font-weight: 600;
+  text-align: center;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+}

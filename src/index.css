@@ -1,0 +1,181 @@
+/* ==========================
+   RESET E STILI GLOBALI
+========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #263248;
+  background-color: #f4f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 7%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+nav h2 {
+  margin-right: auto;
+  color: #3157c8;
+  font-size: 1.5rem;
+}
+
+nav a {
+  color: #647087;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #3157c8;
+}
+
+/* NavLink attivo */
+
+nav a.active {
+  color: #3157c8;
+  position: relative;
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 3px;
+  border-radius: 5px;
+  background-color: #3157c8;
+}
+
+/* ==========================
+   CONTENUTO PAGINE
+========================== */
+
+#root {
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 40px 7%;
+  color: #263248;
+  font-size: 2rem;
+}
+
+/* ==========================
+   FORM E INPUT
+========================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(90%, 550px);
+  margin: 30px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+label {
+  font-weight: 600;
+  color: #37445c;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce1eb;
+  border-radius: 8px;
+  font: inherit;
+  color: #263248;
+  background-color: #ffffff;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #3157c8;
+  box-shadow: 0 0 0 3px rgba(49, 87, 200, 0.12);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ==========================
+   PULSANTI
+========================== */
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #3157c8;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #2445a8;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px 5%;
+  }
+
+  nav h2 {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  h1 {
+    margin: 30px 5%;
+    font-size: 1.6rem;
+  }
+
+  form {
+    padding: 20px;
+  }
+}

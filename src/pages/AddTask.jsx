@@ -5,8 +5,16 @@ function AddTask() {
   const descriptionRef = useRef(null);
   const statusRef = useRef(null);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    const description = descriptionRef.current.value;
+    const status = statusRef.current.value;
+    const task = { title, description, status };
+    console.log(task);
+  }
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <h1>Aggiungi task</h1>
       <label htmlFor="title">title</label>
       <input

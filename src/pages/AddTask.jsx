@@ -23,7 +23,6 @@ function AddTask() {
     const description = descriptionRef.current.value;
     const status = statusRef.current.value;
     const task = { title, description, status };
-    console.log(task);
   }
 
   return (

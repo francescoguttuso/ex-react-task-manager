@@ -1,5 +1,32 @@
+import { useState, useRef } from "react";
+
 function AddTask() {
-  return <h1>Aggiungi task</h1>;
+  const [title, setTitle] = useState("");
+  const descriptionRef = useRef(null);
+  const statusRef = useRef(null);
+
+  return (
+    <form>
+      <h1>Aggiungi task</h1>
+      <label htmlFor="title">title</label>
+      <input
+        id="title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
+      <label htmlFor="status">Stato</label>
+
+      <select id="status" ref={statusRef} defaultValue="To do">
+        <option value="To do">To do</option>
+        <option value="Doing">Doing</option>
+        <option value="Done">Done</option>
+      </select>
+
+      <label htmlFor="description">Descrizione</label>
+      <textarea id="description" ref={descriptionRef} />
+      <button type="submit">Aggiungi task</button>
+    </form>
+  );
 }
 
 export default AddTask;

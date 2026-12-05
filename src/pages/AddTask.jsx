@@ -5,8 +5,21 @@ function AddTask() {
   const descriptionRef = useRef(null);
   const statusRef = useRef(null);
 
+  const symbols = "!@#$%^&*()-_=+[]{}|;:'\",.<>?/`~";
+
   function handleSubmit(e) {
     e.preventDefault();
+    if (title.trim() === "") {
+      console.log("Campo vuoto");
+      return;
+    }
+    console.log("Titolo valido");
+    const characters = title.split("");
+    const hasSymbols = characters.some((char) => symbols.includes(char));
+    if (hasSymbols) {
+      console.log("Errore: caratteri non validi");
+      return;
+    }
     const description = descriptionRef.current.value;
     const status = statusRef.current.value;
     const task = { title, description, status };

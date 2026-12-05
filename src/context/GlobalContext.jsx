@@ -1,21 +1,13 @@
-import { createContext, useState, useEffect } from "react";
+import { createContext } from "react";
+import useTasks from "../hooks/useTasks";
 
 export const GlobalContext = createContext();
 
 function GlobalContextProvider({ children }) {
-  const [tasks, setTasks] = useState([]);
+  const { tasks, addTask, removeTask, updateTask } = useTasks();
 
-  useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/tasks`)
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data);
-        setTasks(data);
-      })
-      .catch((error) => console.error(error));
-  }, []);
   return (
-    <GlobalContext.Provider value={{ tasks, setTasks }}>
+    <GlobalContext.Provider value={{ tasks, addTask, removeTask, updateTask }}>
       {children}
     </GlobalContext.Provider>
   );

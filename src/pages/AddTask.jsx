@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useContext } from "react";
+import { GlobalContext } from "../context/GlobalContext";
 
 function AddTask() {
   const [title, setTitle] = useState("");
@@ -6,6 +7,8 @@ function AddTask() {
   const statusRef = useRef(null);
 
   const symbols = "!@#$%^&*()-_=+[]{}|;:'\",.<>?/`~";
+
+  const { addTask } = useContext(GlobalContext);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -28,6 +31,9 @@ function AddTask() {
     try {
       await addTask(task);
       alert("Task aggiunto con successo!");
+      setTitle("");
+      descriptionRef.current.value = "";
+      statusRef.current.value = "To do";
     } catch (error) {
       alert(error.message);
     }

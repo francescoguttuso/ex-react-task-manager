@@ -7,7 +7,7 @@ function AddTask() {
 
   const symbols = "!@#$%^&*()-_=+[]{}|;:'\",.<>?/`~";
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     if (title.trim() === "") {
       console.log("Campo vuoto");
@@ -24,6 +24,13 @@ function AddTask() {
     const status = statusRef.current.value;
     const task = { title, description, status };
     console.log(task);
+
+    try {
+      await addTask(task);
+      alert("Task aggiunto con successo!");
+    } catch (error) {
+      alert(error.message);
+    }
   }
 
   return (

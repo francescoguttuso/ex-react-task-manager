@@ -1,7 +1,4 @@
-import { useState, useEffect, useContext } from "react";
-import { GlobalContext } from "../context/GlobalContext";
-
-const { addTask } = useContext(GlobalContext);
+import { useState, useEffect } from "react";
 
 function useTasks() {
   const [tasks, setTasks] = useState([]);

@@ -260,3 +260,60 @@ tbody tr:hover {
     font-size: 12px;
   }
 }
+
+/* ==========================
+   DETTAGLIO TASK
+========================== */
+
+.task-detail-page {
+  width: min(90%, 750px);
+  margin: 45px auto;
+}
+
+.task-detail-card {
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.task-detail-card h2 {
+  margin-bottom: 24px;
+  color: #3157c8;
+  font-size: 1.8rem;
+}
+
+.task-detail-card p {
+  margin-bottom: 18px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.task-detail-card button {
+  margin-top: 15px;
+  background-color: #dc3545;
+}
+
+.task-detail-card button:hover {
+  background-color: #b02a37;
+}
+
+.task-not-found {
+  padding: 30px;
+  text-align: center;
+  color: #647087;
+}
+
+@media (max-width: 600px) {
+  .task-detail-page {
+    margin: 25px auto;
+  }
+
+  .task-detail-card {
+    padding: 22px;
+  }
+
+  .task-detail-card h2 {
+    font-size: 1.5rem;
+  }
+}

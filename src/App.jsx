@@ -3,7 +3,8 @@ import AddTask from "./pages/AddTask";
 import TaskList from "./pages/TaskList";
 import Navbar from "./components/Navbar";
 import "./App.css";
-import GlobalContextProvider from "./context/GlobalContext";
+import GlobalContextPro
+import TaskDetail from
 
 function App() {
   return (

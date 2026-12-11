@@ -25,7 +25,23 @@ function useTasks() {
       throw new Error(data.message);
     }
   }
-  function removeTask() {}
+
+  async function removeTask(taskId) {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/tasks/${taskId}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    const data = await response.json();
+
+    if (data.success === true) {
+      setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+    } else {
+      throw new Error(data.message);
+    }
+  }
   function updateTask() {}
 
   return { tasks, addTask, removeTask, updateTask };

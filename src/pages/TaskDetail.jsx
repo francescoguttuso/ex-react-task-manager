@@ -8,7 +8,7 @@ function TaskDetail() {
   const task = tasks.find((task) => task.id === Number(id));
 
   function handleDelete() {
-    console.log("Elimino task");
+    console.log("Elimino task:", task.id);
   }
 
   return (

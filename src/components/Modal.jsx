@@ -13,11 +13,15 @@ function Modal({
   }
 
   return createPortal(
-    <div>
-      <h2>{title}</h2>
-      <p>{content}</p>
-      <button onClick={onClose}>Annulla</button>
-      <button onClick={onConfirm}>{confirmText}</button>
+    <div className="modal-overlay">
+      <div className="modal-content">
+        <h2>{title}</h2>
+        <p>{content}</p>
+        <div className="modal-actions">
+          <button onClick={onClose}>Annulla</button>
+          <button onClick={onConfirm}>{confirmText}</button>
+        </div>
+      </div>
     </div>,
     document.body,
   );

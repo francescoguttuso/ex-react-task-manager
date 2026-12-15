@@ -42,7 +42,28 @@ function useTasks() {
       throw new Error(data.message);
     }
   }
-  function updateTask() {}
+
+  async function updateTask(updatedTask) {
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/tasks/${updatedTask.id}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(updatedTask),
+        headers: { "Content-Type": "application/json" },
+      },
+    );
+    const data = await response.json();
+
+    if (data.success === true) {
+      setTasks((prevTasks) =>
+        prevTasks.map((task) =>
+          task.id === updatedTask.id ? data.task : task,
+        ),
+      );
+    } else {
+      throw new Error(data.message);
+    }
+  }
 
   return { tasks, addTask, removeTask, updateTask };
 }

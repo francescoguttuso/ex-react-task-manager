@@ -9,13 +9,13 @@ function TaskList() {
   const [searchQuery, setSearchQuery] = useState("");
   const timeoutRef = useRef(null);
 
-  function debounce(value) {
+  const debounce = useCallback((value) => {
     clearTimeout(timeoutRef.current);
 
     timeoutRef.current = setTimeout(() => {
       setSearchQuery(value);
     }, 500);
-  }
+  }, []);
 
   const statusOrder = {
     "To do": 0,

@@ -1,21 +1,32 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import { GlobalContext } from "../context/GlobalContext";
-import Modal from "../components/Modal";
+import EditTaskModal from "../components/EditTaskModal";
 
 function TaskDetail() {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { tasks, removeTask } = useContext(GlobalContext);
+  const { tasks, removeTask, updateTask } = useContext(GlobalContext);
   const task = tasks.find((task) => task.id === Number(id));
 
   const [showModal, setShowModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
 
   async function handleDelete() {
     try {
       await removeTask(task.id);
       alert("Task cancellato con successo");
       navigate("/");
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function handleSave() {
+    try {
+      await updateTask(updateTask);
+      alert("Task modificato con successo");
+      setShowEditModal(false);
     } catch (error) {
       alert(error.message);
     }

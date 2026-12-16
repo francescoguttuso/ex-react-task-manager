@@ -16,7 +16,7 @@ function Modal({
     <div className="modal-overlay">
       <div className="modal-content">
         <h2>{title}</h2>
-        <div>{content}</div>
+        <div className="modal-body">{content}</div>
         <div className="modal-actions">
           <button onClick={onClose}>Annulla</button>
           <button onClick={onConfirm}>{confirmText}</button>

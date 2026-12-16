@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import { GlobalContext } from "../context/GlobalContext";
+import Modal from "../components/Modal";
 import EditTaskModal from "../components/EditTaskModal";
 
 function TaskDetail() {
@@ -22,9 +23,9 @@ function TaskDetail() {
     }
   }
 
-  async function handleSave() {
+  async function handleSave(updatedTask) {
     try {
-      await updateTask(updateTask);
+      await updateTask(updatedTask);
       alert("Task modificato con successo");
       setShowEditModal(false);
     } catch (error) {

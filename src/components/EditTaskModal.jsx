@@ -1,0 +1,38 @@
+import { useState, useRef } from "react";
+import Modal from "./Modal";
+
+function EditTaskModal({ show, onClose, task, onSave }) {
+  const [title, setTitle] = useState(task.title);
+  const [description, setDescription] = useState(task.description);
+  const [status, setStatus] = useState(task.status);
+
+  const editFormRef = useRef(null);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const updatedTask = { id: task.id, title, description, status };
+    onSave(updatedTask);
+  }
+  return (
+    <div>
+      <form ref={editFormRef} onSubmit={handleSubmit}>
+        <label>Titolo</label>
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <label>Descrizione</label>
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="To do">To do</option>
+          <option value="Doing">Doing</option>
+          <option value="Done">Done</option>
+        </select>
+      </form>
+    </div>
+  );
+}

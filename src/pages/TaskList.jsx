@@ -6,6 +6,31 @@ function TaskList() {
   const { tasks } = useContext(GlobalContext);
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState(1);
+
+  const statusOrder = {
+    "To do": 0,
+    Doing: 1,
+    Done: 2,
+  };
+
+  const sortedTasks = useMemo(() => {
+    return [...tasks].sort((a, b) => {
+      if (sortBy === "title") {
+        return a.title.localeCompare(b.title) * sortOrder;
+      }
+      if (sortBy === "status") {
+        return (statusOrder[a.status] - statusOrder[b.status]) * sortOrder;
+      }
+    });
+  }, [tasks, sortBy, sortOrder]);
+  function handleSort(column) {
+    if (column === sortBy) {
+      setSortOrder((prevOrder) => -prevOrder);
+    } else {
+      setSortBy(column);
+      setSortOrder(1);
+    }
+  }
   return (
     <div>
       <h1>Lista delle Task</h1>

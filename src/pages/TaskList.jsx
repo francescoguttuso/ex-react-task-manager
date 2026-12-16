@@ -1,9 +1,11 @@
-import { useContext } from "react";
+import { useContext, useState, useMemo } from "react";
 import { GlobalContext } from "../context/GlobalContext";
 import TaskRow from "../components/TaskRow";
 
 function TaskList() {
   const { tasks } = useContext(GlobalContext);
+  const [sortBy, setSortBy] = useState("createdAt");
+  const [sortOrder, setSortOrder] = useState(1);
   return (
     <div>
       <h1>Lista delle Task</h1>

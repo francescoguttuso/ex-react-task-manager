@@ -43,6 +43,7 @@ function TaskList() {
       }
     });
   }, [tasks, sortBy, sortOrder, searchQuery]);
+
   function handleSort(column) {
     if (column === sortBy) {
       setSortOrder((prevOrder) => -prevOrder);

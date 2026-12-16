@@ -1,4 +1,4 @@
-import { useContext, useState, useMemo } from "react";
+import { useContext, useState, useMemo, useCallback } from "react";
 import { GlobalContext } from "../context/GlobalContext";
 import TaskRow from "../components/TaskRow";
 
@@ -6,6 +6,7 @@ function TaskList() {
   const { tasks } = useContext(GlobalContext);
   const [sortBy, setSortBy] = useState("createdAt");
   const [sortOrder, setSortOrder] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const statusOrder = {
     "To do": 0,
@@ -40,6 +41,7 @@ function TaskList() {
   return (
     <div>
       <h1>Lista delle Task</h1>
+      <input type="text" placeholder="Cerca un task..."></input>
       <table>
         <thead>
           <tr>

@@ -68,7 +68,7 @@ function TaskList() {
         </thead>
 
         <tbody>
-          {tasks.map((task) => (
+          {sortedTasks.map((task) => (
             <TaskRow key={task.id} task={task} />
           ))}
         </tbody>

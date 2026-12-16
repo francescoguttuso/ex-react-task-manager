@@ -384,3 +384,17 @@ tbody tr:hover {
     transform: translateY(0) scale(1);
   }
 }
+
+/* Intestazioni tabella ordinabili */
+th {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+}
+
+th:hover {
+  background-color: #e2e8f0;
+}

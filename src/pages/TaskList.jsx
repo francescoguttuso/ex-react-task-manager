@@ -43,9 +43,27 @@ function TaskList() {
       <table>
         <thead>
           <tr>
-            <th>Nome</th>
-            <th>Stato</th>
-            <th>Data di Creazione</th>
+            <th
+              onClick={() => {
+                handleSort("title");
+              }}
+            >
+              Nome
+            </th>
+            <th
+              onClick={() => {
+                handleSort("status");
+              }}
+            >
+              Stato
+            </th>
+            <th
+              onClick={() => {
+                handleSort("createdAt");
+              }}
+            >
+              Data di Creazione
+            </th>
           </tr>
         </thead>
 

@@ -21,6 +21,12 @@ function TaskList() {
       if (sortBy === "status") {
         return (statusOrder[a.status] - statusOrder[b.status]) * sortOrder;
       }
+      if (sortBy === "createdAt") {
+        return (
+          (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()) *
+          sortOrder
+        );
+      }
     });
   }, [tasks, sortBy, sortOrder]);
   function handleSort(column) {

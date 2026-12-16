@@ -42,6 +42,7 @@ function TaskDetail() {
           <p>{task.status}</p>
           <p>Data creazione:{new Date(task.createdAt).toLocaleDateString()}</p>
           <button onClick={() => setShowModal(true)}>Elimina Task</button>
+          <button onClick={() => setShowEditModal(true)}>Modifica Task</button>
           <Modal
             show={showModal}
             title="Conferma Eliminazione"
@@ -49,6 +50,12 @@ function TaskDetail() {
             onClose={() => setShowModal(false)}
             onConfirm={handleDelete}
             confirmText="Conferma"
+          />
+          <EditTaskModal
+            show={showEditModal}
+            onClose={() => setShowEditModal(false)}
+            task={task}
+            onSave={handleSave}
           />
         </div>
       ) : (

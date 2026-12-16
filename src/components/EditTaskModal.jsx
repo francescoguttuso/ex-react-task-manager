@@ -48,3 +48,5 @@ function EditTaskModal({ show, onClose, task, onSave }) {
     />
   );
 }
+
+export default EditTaskModal;

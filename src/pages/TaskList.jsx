@@ -24,7 +24,11 @@ function TaskList() {
   };
 
   const sortedTasks = useMemo(() => {
-    return [...tasks].sort((a, b) => {
+    const filteredTasks = [...tasks].filter((task) =>
+      task.title.toLowerCase().includes(searchQuery.toLowerCase()),
+    );
+
+    return [...filteredTasks].sort((a, b) => {
       if (sortBy === "title") {
         return a.title.localeCompare(b.title) * sortOrder;
       }
@@ -38,7 +42,7 @@ function TaskList() {
         );
       }
     });
-  }, [tasks, sortBy, sortOrder]);
+  }, [tasks, sortBy, sortOrder, searchQuery]);
   function handleSort(column) {
     if (column === sortBy) {
       setSortOrder((prevOrder) => -prevOrder);
@@ -50,7 +54,11 @@ function TaskList() {
   return (
     <div>
       <h1>Lista delle Task</h1>
-      <input type="text" placeholder="Cerca un task..."></input>
+      <input
+        type="text"
+        placeholder="Cerca un task..."
+        onChange={(e) => debounce(e.target.value)}
+      ></input>
       <table>
         <thead>
           <tr>

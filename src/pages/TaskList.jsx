@@ -2,6 +2,18 @@ import { useContext, useState, useMemo, useCallback, useRef } from "react";
 import { GlobalContext } from "../context/GlobalContext";
 import TaskRow from "../components/TaskRow";
 
+function debounce(callback, delay) {
+  let timer;
+
+  return (value) => {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      callback(value);
+    }, delay);
+  };
+}
+
 function TaskList() {
   const { tasks } = useContext(GlobalContext);
   const [sortBy, setSortBy] = useState("createdAt");
@@ -9,13 +21,10 @@ function TaskList() {
   const [searchQuery, setSearchQuery] = useState("");
   const timeoutRef = useRef(null);
 
-  const debounce = useCallback((value) => {
-    clearTimeout(timeoutRef.current);
-
-    timeoutRef.current = setTimeout(() => {
-      setSearchQuery(value);
-    }, 500);
-  }, []);
+  const debouncedSetSearchQuery = useCallback(
+    debounce(setSearchQuery, 500),
+    [],
+  );
 
   const statusOrder = {
     "To do": 0,
@@ -58,7 +67,7 @@ function TaskList() {
       <input
         type="text"
         placeholder="Cerca un task..."
-        onChange={(e) => debounce(e.target.value)}
+        onChange={(e) => debouncedSetSearchQuery(e.target.value)}
       ></input>
       <table>
         <thead>
